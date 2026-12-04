@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeSense AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>CodeSense <span>AI</span></h1>
+  <p>Find bugs and security risks in your code, explained in simple English.</p>
+
+  <section class="card">
+    <div class="row">
+      <select id="language" aria-label="Language">
+        <option>Auto-detect</option><option>Python</option><option>JavaScript</option>
+        <option>Java</option><option>C</option><option>C++</option><option>HTML</option>
+      </select>
+      <input type="file" id="file" accept=".py,.js,.java,.c,.cpp,.html" aria-label="Upload code file">
+      <button id="sample" class="secondary">Load sample</button>
+    </div>
+    <textarea id="code" rows="14" spellcheck="false" placeholder="Paste your code here..."></textarea>
+    <button id="analyze">Analyze</button>
+    <p id="message" role="status"></p>
+    <small>AI can make mistakes. Don't paste secrets or private code.</small>
+  </section>
+
+  <div id="results" hidden>
+    <section class="card">
+      <h2>Quality score</h2>
+      <div id="score"></div>
+      <p id="comparison"></p>
+      <p id="summary"></p>
+    </section>
+    <section class="card"><h2>Your code</h2><pre id="highlighted"></pre></section>
+    <section class="card"><h2>Issues</h2><div id="issues"></div></section>
+    <section class="card">
+      <h2>Corrected code</h2>
+      <pre id="corrected"></pre>
+      <button id="copy" class="secondary">Copy</button>
+      <button id="recheck">Re-check fixed code</button>
+    </section>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
